@@ -3,14 +3,14 @@
 const projectsData = [
   {
     title: "Travel Itinerary Planner",
-    description: "A customizable itinerary tracker and my first full front-end project! Built specifically to learn the fundamentals of HTML, CSS, and state-driven vanilla JavaScript. Includes backend systems, AI/API integration.",
-    technologies: ["JavaScript", "HTML/CSS", "Mapping Data", "AI Integration", "S.P.A."],
+    description: "A comprehensive travel dashboard and 3D route visualizer. Built with a serverless architecture to integrate dynamic Mapbox routing, Mapillary API street-level imagery, an HTML5 Canvas video player, and real-time AI itinerary analysis.",
+    technologies: ["JavaScript", "Supabase", "Serverless/Netlify", "Mapillary & Mapbox", "Canvas API", "Groq AI"],
     link: "https://github.com/Oapatel2303/travel-planner",
     liveLink: "https://opaz-travelplanner.netlify.app/"
-  },
+},
 
   {
-    title: "Seasons EMS Employee Portal",
+    title: "Seasons EMS Employee Portal - Currently taken down for restructuring",
     description: "A custom full-stack department dashboard managing standard operating procedures, personnel, and automated announcements.",
     technologies: ["Firebase", "PostgreSQL", "Discord Webhooks", "JavaScript"],
     link: "https://github.com/Oapatel2303/Ems-Site", 
