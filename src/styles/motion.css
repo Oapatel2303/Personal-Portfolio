@@ -1,4 +1,6 @@
-@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  @view-transition { navigation: auto; }
+}
 @keyframes rise {
   from { opacity: .65; transform: translateY(.8rem); }
 }
@@ -8,6 +10,8 @@
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }
   ::view-transition-group(root) { animation-duration: .24s; }
+  .gallery img, .project-lead img { view-transition-name: var(--art); }
+  ::view-transition-group(*) { animation-timing-function: cubic-bezier(.24,.65,.24,1); }
   .masthead { transition: top .28s ease; view-transition-name: masthead; }
   .masthead::before { transition: opacity .25s; }
   .landscape { animation: settle 1.5s ease-out; transition: translate .8s ease-out; }

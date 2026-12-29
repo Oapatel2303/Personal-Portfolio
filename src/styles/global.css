@@ -47,6 +47,7 @@ p { color: var(--body); text-wrap: pretty; }
 .wrap { width: min(84%, 82rem); margin-inline: auto; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: .2rem; }
 main:focus { outline: 0; }
+main { container: page / inline-size; }
 .skip {
   position: fixed;
   z-index: 12;
@@ -84,7 +85,9 @@ main:focus { outline: 0; }
 .masthead {
   position: fixed;
   z-index: 10;
+  container: navigation / inline-size;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   inset: 1.5rem 0 auto;
   min-height: 3.8rem;
@@ -105,6 +108,9 @@ main:focus { outline: 0; }
 }
 .masthead.floating { top: .8rem; }
 .masthead.floating::before { opacity: 1; }
+@media (scripting: none) {
+  .masthead::before { opacity: 1; }
+}
 .brand, nav, nav a, #theme { display: flex; align-items: center; }
 .brand {
   margin-right: auto;
@@ -163,6 +169,11 @@ footer a, .colophon span { display: inline-flex; align-items: center; gap: .45re
 @media (max-width: 22rem) {
   .masthead { font-size: .82rem; }
   .brand svg { display: none; }
-  .masthead { flex-wrap: wrap; }
   nav { gap: 3.2vw; }
+}
+@container navigation (width < 19em) {
+  .brand { font-size: 1.25em; }
+  nav { order: 3; width: 100%; justify-content: space-between; gap: .25em; }
+  nav a { min-height: 1.9em; }
+  #theme { margin-left: 0; }
 }

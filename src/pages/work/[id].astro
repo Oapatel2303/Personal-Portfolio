@@ -39,7 +39,7 @@ const screenshots = data.screenshots.map(s => ({ ...s, src: publicFile(s.file) }
           {data.demo && <a href={data.demo}>Open demo <Icon name="out" size={16} /></a>}
         </div>}
       </div>
-      {cover && <img src={cover} width="764" height="508" alt="" fetchpriority="high" />}
+      {cover && <img src={cover} width="764" height="508" alt="" fetchpriority="high" style={`--art: art-${id}`} />}
     </div>
 
     <div class="reading">

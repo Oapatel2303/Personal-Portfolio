@@ -11,7 +11,7 @@ const Heading = featured ? 'h2' : 'h3';
 ---
 <article class:list={['preview', { featured, 'has-cover': cover }]} data-accent={data.accent}>
   {cover && <div class="cover">
-    <img src={cover} alt="" width="764" height="508" loading="lazy" decoding="async" />
+    <img src={cover} alt="" width="764" height="508" loading="lazy" decoding="async" style={`--art: art-${id}`} />
   </div>}
   <div class="preview-copy">
     {featured && <p class="eyebrow"><Icon name="pulse" size={22} />Currently building</p>}
@@ -23,7 +23,7 @@ const Heading = featured ? 'h2' : 'h3';
       </a>
     </Heading>
     <p class="summary">{data.summary}</p>
-    <p class="tech">{data.technologies.slice(0, 4).join('  /  ')}</p>
+    {data.technologies.length > 0 && <p class="tech">{data.technologies.slice(0, 4).join(' / ')}</p>}
     {featured && <span class="details">View project <Icon name="right" /></span>}
   </div>
 </article>

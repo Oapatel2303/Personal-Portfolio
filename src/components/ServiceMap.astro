@@ -90,7 +90,7 @@ const services = [
     border-left: 2px solid var(--accent);
   }
   input:checked + label + p { visibility: visible; }
-  @media (max-width: 42rem) {
+  @container page (max-width: 42rem) {
     .branches { grid-template-columns: 1fr 1fr; }
     .branches::after { inset-inline: calc(25% - .14rem); }
     label:nth-of-type(n+3)::before { height: .55rem; top: calc(-.55rem - 1px); }

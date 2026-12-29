@@ -81,15 +81,15 @@
 .next strong { font-size: clamp(1.2rem, 2vw, 1.9rem); line-height: 1.2; letter-spacing: -.04em; font-weight: 560; }
 .next .icon { margin-left: .5rem; }
 
-@media (max-width: 62rem) {
+@container page (max-width: 62rem) {
   .reading { padding-right: 0; gap: 5%; }
   .project h1 { font-size: clamp(3rem, 6.25vw, 4rem); }
 }
-@media (max-width: 54rem) {
+@container page (max-width: 54rem) {
   .reading { display: block; max-width: 42rem; margin-inline: auto; }
   .reading aside { display: none; }
 }
-@media (max-width: 44rem) {
+@container page (max-width: 44rem) {
   .project { padding-top: 5.7rem; }
   .project-lead.illustrated { grid-template-columns: 1fr; gap: 2.2rem; }
   .project h1 { font-size: clamp(3.2rem, 13vw, 5rem); }
