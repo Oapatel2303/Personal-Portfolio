@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Ohm Patel',
   brand: 'oPaz',
-  intro: 'Computer science student and software developer exploring AI, full-stack development, and infrastructure.',
+  intro: 'Computer science student and software developer exploring AI, full‑stack development, and infrastructure.',
   availability: 'Open to internships and early-career roles',
   featured: 'bmo',
   email: 'oapatel2303@gmail.com',
