@@ -25,13 +25,13 @@ window.addEventListener('pageshow', () => {
   updateScroll();
 });
 
-const progress = document.querySelector<HTMLElement>('.progress')!;
+const progress = document.querySelector<HTMLElement>('.progress');
 const header = document.querySelector('header')!;
 let queued = false;
 function updateScroll() {
   const range = root.scrollHeight - root.clientHeight;
   const ratio = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0;
-  progress.style.transform = `scaleY(${ratio})`;
+  if (progress) progress.style.transform = `scaleY(${ratio})`;
   header.classList.toggle('floating', window.scrollY > 32);
   queued = false;
 }
@@ -44,7 +44,17 @@ function scheduleScroll() {
 updateScroll();
 window.addEventListener('scroll', scheduleScroll, { passive: true });
 window.addEventListener('resize', scheduleScroll);
-new ResizeObserver(scheduleScroll).observe(document.body);
+const sizes = new ResizeObserver(scheduleScroll);
+sizes.observe(document.body);
+if (progress) {
+  const syncProgress = () => {
+    const style = getComputedStyle(progress);
+    progress.classList.toggle('ready', progress.offsetWidth > 0 && progress.offsetHeight > 0 &&
+      style.visibility === 'visible' && style.opacity !== '0');
+  };
+  new ResizeObserver(syncProgress).observe(progress);
+  syncProgress();
+}
 
 const hero = document.querySelector<HTMLElement>('.hero');
 const art = hero?.querySelector<HTMLElement>('.landscape');

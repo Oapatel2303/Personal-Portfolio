@@ -120,6 +120,25 @@ for (const width of [320, 390, 705, 768, 1024, 1440, 1920]) {
   });
 }
 
+test('custom scrollbar tracks scrolling on every page in both themes and falls back when absent', async ({page}) => {
+  for (const path of pages) {
+    await page.goto(base + path);
+    const root = page.locator('html');
+    for (let i = 0; i < 2; i++) {
+      await expect(root).toHaveCSS('scrollbar-width', 'none');
+      await page.mouse.move(400, 300);
+      await page.mouse.wheel(0, 10000);
+      await expect.poll(() => page.locator('.progress').evaluate(el =>
+        el.getBoundingClientRect().height / innerHeight)).toBeCloseTo(1, 2);
+      await page.evaluate(() => scrollTo(0, 0));
+      await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+      await page.locator('#theme').click();
+    }
+    await page.locator('.progress').evaluate(el => el.remove());
+    await expect(root).toHaveCSS('scrollbar-width', 'auto');
+  }
+});
+
 test('keyboard focus, skip link, work, navigation, and scroll progress', async ({page}) => {
   await page.goto('./');
   await page.keyboard.press('Tab');
@@ -235,6 +254,7 @@ test.describe('small touch screen without scripting', () => {
   test('standard links, readable content and native controls still work', async ({page}) => {
     await page.goto('./');
     await expect(page.locator('#theme')).toBeHidden();
+    await expect(page.locator('html')).toHaveCSS('scrollbar-width', 'auto');
     await page.locator('.action').tap();
     await page.locator('.featured a').tap();
     await expect(page.locator('.prose')).toBeVisible();

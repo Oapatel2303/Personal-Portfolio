@@ -72,6 +72,9 @@ main { container: page / inline-size; }
   font: .84rem/1.7 var(--mono);
   white-space: normal;
 }
+/* Leave native scrolling and its scrollbar intact until the indicator initializes. */
+:root:has(.progress.ready:not([hidden])) { scrollbar-width: none; }
+:root:has(.progress.ready:not([hidden]))::-webkit-scrollbar { display: none; }
 .progress {
   position: fixed;
   inset: 0 0 0 auto;
