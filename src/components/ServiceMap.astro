@@ -1,0 +1,99 @@
+---
+import Icon from './Icon.astro';
+
+const services = [
+  { name: 'BMO', detail: 'My private assistant runs local language models, stores conversations, and keeps the interface in sync on my computer and phone.' },
+  { name: 'Silver Harp', detail: 'The Discord bot manages playback for friends. Each authorized server gets an independent music queue.' },
+  { name: 'Home Assistant', detail: 'I use Home Assistant for home automation. It runs independently of BMO today.' },
+  { name: 'Jellyfin', detail: 'Jellyfin organizes and streams my media library. It relies on a storage mount to read the files.' },
+];
+---
+<section class="service-map" aria-labelledby="services">
+  <h2 id="services">Inside the homelab</h2>
+  <p>One mini PC hosts four services. Select a service to explore its role.</p>
+  <fieldset>
+    <legend><Icon name="server" /> Proxmox host</legend>
+    <div class="branches">
+      {services.map(({name, detail}, index) => (
+        <>
+          <input type="radio" name="service" id={'service-' + index} aria-describedby={'detail-' + index} checked={index === 0} />
+          <label for={'service-' + index}>{name}</label>
+          <p id={'detail-' + index}>{detail}</p>
+        </>
+      ))}
+    </div>
+  </fieldset>
+</section>
+<style>
+  .service-map { margin-top: 3.5rem; }
+  .service-map > p { margin: 1rem 0 2rem; }
+  fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+  legend {
+    margin: auto;
+    padding: .75rem 1rem;
+    border-radius: .55rem;
+    color: var(--ink);
+    border: 1px solid var(--muted);
+    font-size: 1rem;
+    font-weight: 540;
+    background: var(--surface);
+  }
+  legend svg { margin-right: .5rem; }
+  .branches {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-top: 3rem;
+    gap: .55rem;
+  }
+  .branches::before, .branches::after, label::before {
+    content: '';
+    position: absolute;
+    background: var(--muted);
+    left: 50%;
+    width: 1px;
+    height: 1.5rem;
+    top: 0;
+  }
+  .branches::after {
+    top: 1.5rem;
+    left: calc(12.5% - .21rem);
+    right: calc(12.5% - .21rem);
+    height: 1px;
+    width: auto;
+  }
+  input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  label {
+    position: relative;
+    font-size: .95rem;
+    font-weight: 550;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: .55rem;
+    padding: .8rem .38rem;
+    line-height: 1.25;
+    cursor: pointer;
+  }
+  label::before { top: calc(-1.5rem - 1px); }
+  label:hover, input:checked + label { border-color: var(--accent); color: var(--accent); }
+  input:checked + label { background: color-mix(in srgb, var(--accent) 12%, var(--paper)); }
+  input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .branches p {
+    grid-area: 2 / 1 / 3 / -1;
+    visibility: hidden;
+    margin: 1rem 0 0;
+    padding-left: 1.2rem;
+    font-size: 1rem;
+    border-left: 2px solid var(--accent);
+  }
+  input:checked + label + p { visibility: visible; }
+  @container page (max-width: 42rem) {
+    .branches { grid-template-columns: 1fr 1fr; }
+    .branches::after { inset-inline: calc(25% - .14rem); }
+    label:nth-of-type(n+3)::before { height: .55rem; top: calc(-.55rem - 1px); }
+    .branches p { grid-row: 3; }
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import { getPortfolio, type Project } from '../../lib/projects';
+import { home, projectUrl, publicFile } from '../../lib/paths';
+import { profile } from '../../data/profile';
+import Site from '../../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
+import ServiceMap from '../../components/ServiceMap.astro';
+import '../../styles/project.css';
+
+export async function getStaticPaths() {
+  const { projects } = await getPortfolio();
+  return projects.map((project, index) => ({
+    params: { id: project.id },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}
+
+interface Props { project: Project; next: Project }
+const { project, next } = Astro.props;
+const { data, id } = project;
+const { Content, headings } = await render(project);
+const cover = publicFile('art/' + id + '.webp');
+const sections = headings.filter(h => h.depth === 2);
+if (id === 'homelab') sections.unshift({ text: 'Inside the homelab', slug: 'services', depth: 2 });
+const screenshots = data.screenshots.map(s => ({ ...s, src: publicFile(s.file) })).filter(s => s.src);
+---
+<Site title={data.title + ' — ' + profile.name} description={data.summary} image={cover}>
+  <article class="project wrap" data-accent={data.accent}>
+    <a class="back-link" href={home + '#work'}><Icon name="left" size={18} /> Back to work</a>
+    <div class:list={['project-lead', { illustrated: cover }]}>
+      <div>
+        <p class="eyebrow">{data.status}</p>
+        <h1>{data.title}</h1>
+        <p class="project-summary">{data.summary}</p>
+        <p class="tech">{data.technologies.join(' / ')}</p>
+        {(data.source || data.demo) && <div class="resources">
+          {data.source && <a href={data.source}>View source <Icon name="out" size={16} /></a>}
+          {data.demo && <a href={data.demo}>Open demo <Icon name="out" size={16} /></a>}
+        </div>}
+      </div>
+      {cover && <img src={cover} width="764" height="508" alt="" fetchpriority="high" style={`--art: art-${id}`} />}
+    </div>
+
+    <div class="reading">
+      <aside>
+        <div class="contents">
+          <h2>On this page</h2>
+          <ol>
+            {sections.map(({slug, text}) => <li><a href={'#' + slug}>{text}</a></li>)}
+          </ol>
+        </div>
+      </aside>
+      <div class="prose">
+        {id === 'homelab' && <ServiceMap />}
+        <Content />
+        {screenshots.map(({ alt, src, width, height, caption }) => (
+          <figure>
+            <img {src} {alt} {width} {height} loading="lazy" decoding="async" />
+            {caption && <figcaption>{caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </div>
+    <div class="paging">
+      <a class="back-link" href={home + '#work'}><Icon name="left" size={18} /> Back to work</a>
+      {next.id !== id && <a class="next" href={projectUrl(next.id)}>
+        <span>Next project</span>
+        <strong>{next.data.title} <Icon name="right" /></strong>
+      </a>}
+    </div>
+  </article>
+</Site>

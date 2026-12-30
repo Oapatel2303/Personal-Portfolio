@@ -1,0 +1,29 @@
+---
+import type { Project } from '../lib/projects';
+import { projectUrl, publicFile } from '../lib/paths';
+import Icon from './Icon.astro';
+
+interface Props { project: Project; featured?: boolean }
+const { project, featured = false } = Astro.props;
+const { id, data } = project;
+const cover = publicFile('art/' + id + '.webp');
+const Heading = featured ? 'h2' : 'h3';
+---
+<article class:list={['preview', { featured, 'has-cover': cover }]} data-accent={data.accent}>
+  {cover && <div class="cover">
+    <img src={cover} alt="" width="764" height="508" loading="lazy" decoding="async" style={`--art: art-${id}`} />
+  </div>}
+  <div class="preview-copy">
+    {featured && <p class="eyebrow"><Icon name="pulse" size={22} />Currently building</p>}
+    {!featured && <p class="status">{data.status}</p>}
+    <Heading>
+      <a href={projectUrl(id)}>
+        {data.title}
+        {!featured && <Icon name="out" size={24} />}
+      </a>
+    </Heading>
+    <p class="summary">{data.summary}</p>
+    {data.technologies.length > 0 && <p class="tech">{data.technologies.slice(0, 4).join(' / ')}</p>}
+    {featured && <span class="details">View project <Icon name="right" /></span>}
+  </div>
+</article>

@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+import { home } from '../lib/paths';
+---
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="landscape" aria-hidden="true" style={`--night: url("${home}art/dark.webp"); --day: url("${home}art/light.webp"); --night-small: url("${home}art/dark-square.webp"); --day-small: url("${home}art/light-square.webp")`}></div>
+  <div class="wrap">
+    <div class="introduction">
+      <p class="availability"><span></span>{profile.headline}</p>
+      <h1 id="hero-heading">{profile.name}<span class="accent">.</span></h1>
+      <p class="intro">{profile.intro}</p>
+      <div class="hero-actions">
+        <a class="action" href="#work">Explore work <Icon name="down" size={19} /></a>
+        <a class="social" href={profile.github} aria-label="GitHub"><Icon name="github" size={24} /></a>
+        <a class="social" href={profile.linkedin} aria-label="LinkedIn"><Icon name="linkedin" size={23} /></a>
+      </div>
+    </div>
+  </div>
+</section>
